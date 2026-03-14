@@ -1,0 +1,80 @@
+replicaCount: 3
+
+image:
+  repository: ghcr.io/lubas1337/lubax
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets:
+  - name: ghcr-secret
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations: {}
+  hosts:
+    - host: lubax.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 65534
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+
+podSecurityContext:
+  fsGroup: 65534
+
+config:
+  APP_ENV: production
+  LOG_LEVEL: warn
+  HTTP_PORT: "8080"
+  POSTGRES_HOST: postgres.lubax.svc.cluster.local
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: lubax
+  POSTGRES_SSL_MODE: require
+  REDIS_HOST: redis.lubax.svc.cluster.local
+  REDIS_PORT: "6379"
+  NATS_URL: nats://nats.lubax.svc.cluster.local:4222
+
+secrets:
+  POSTGRES_PASSWORD: ""
+  AUTH_JWT_SECRET: ""
+  AI_API_KEY: ""
+
+probes:
+  liveness:
+    path: /health/live
+    initialDelaySeconds: 10
+    periodSeconds: 15
+  readiness:
+    path: /health/ready
+    initialDelaySeconds: 5
+    periodSeconds: 10

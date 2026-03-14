@@ -1,0 +1,19 @@
+# bitnami/redis
+# helm install redis bitnami/redis -f values.yaml -n lubax
+
+architecture: standalone
+
+auth:
+  enabled: false
+
+master:
+  persistence:
+    enabled: true
+    size: 2Gi
+  resources:
+    limits:
+      cpu: 250m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi

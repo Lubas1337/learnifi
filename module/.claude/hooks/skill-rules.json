@@ -1,0 +1,880 @@
+{
+  "skills": {
+    "ios-dev-guidelines": {
+      "type": "domain",
+      "priority": "high",
+      "description": "Smart router to Swift/iOS development patterns (→ IOS_DEVELOPMENT_GUIDE.md). Critical rules, MVVM/Coordinator patterns, code style",
+      "relatedSkills": ["design-system-developer", "localization-developer", "tests-developer"],
+      "promptTriggers": {
+        "keywords": [
+          "swift",
+          "swiftui",
+          "viewmodel",
+          "coordinator",
+          "repository",
+          "refactor",
+          "architecture",
+          "mvvm",
+          "combine",
+          "async",
+          "await",
+          "@Published",
+          "@MainActor",
+          "protocol",
+          "extension",
+          "formatting",
+          "whitespace",
+          "indentation",
+          "code style",
+          "best practice"
+        ],
+        "intentPatterns": [
+          "(create|add|implement|build).*?(view|viewmodel|coordinator|service|repository)",
+          "(refactor|restructure|reorganize).*?(code|class|struct|module)",
+          "(how to|best practice|correct way).*?(swift|ios|architecture|pattern)",
+          "(format|style|organize).*?(code|file|property)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.swift",
+          "**/PresentationLayer/**",
+          "**/ServiceLayer/**",
+          "**/ApplicationLayer/**",
+          "**/Models/**"
+        ],
+        "contentPatterns": [
+          "class.*ViewModel",
+          "class.*Coordinator",
+          "protocol.*Repository",
+          "@Published",
+          "@MainActor",
+          "import SwiftUI",
+          "import Combine"
+        ]
+      }
+    },
+    "localization-developer": {
+      "type": "domain",
+      "priority": "high",
+      "description": "Smart router to localization system (→ LOCALIZATION_GUIDE.md). 3-file .xcstrings workflow, Loc constants, format specifiers",
+      "promptTriggers": {
+        "keywords": [
+          "localization",
+          "localiz",
+          "Loc.",
+          "xcstrings",
+          "translation",
+          "strings",
+          "text",
+          "label",
+          "title",
+          "hardcoded",
+          "string literal",
+          "user-facing text",
+          "crowdin",
+          "Auth.xcstrings",
+          "Workspace.xcstrings",
+          "UI.xcstrings",
+          "make generate"
+        ],
+        "intentPatterns": [
+          "(add|create|update).*?(localization|string|text|label)",
+          "(hardcoded|hard-coded|literal).*?(string|text)",
+          "(remove|delete).*?(localization|string|key)",
+          "(search|find).*?(localization|string|key)",
+          "(how to|where).*?(localization|string|text)"
+        ],
+        "excludePatterns": [
+          "UITextField",
+          "UITextView",
+          "TextField(",
+          "TextEditor(",
+          "custom font",
+          "font family"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/Loc/**/*.xcstrings",
+          "**/Loc/**/*.swift",
+          "**/Resources/**/*.xcstrings"
+        ],
+        "contentPatterns": [
+          "import Loc",
+          "Loc\\.",
+          "\\.xcstrings",
+          "AnytypeText\\(",
+          "localization"
+        ]
+      }
+    },
+    "code-generation-developer": {
+      "type": "domain",
+      "priority": "medium",
+      "description": "Smart router to code generation (→ CODE_GENERATION_GUIDE.md). Feature flags, SwiftGen, Sourcery, make generate workflows",
+      "promptTriggers": {
+        "keywords": [
+          "make generate",
+          "swiftgen",
+          "sourcery",
+          "generate",
+          "codegen",
+          "code generation",
+          "feature flag",
+          "FeatureFlags",
+          "FeatureDescription",
+          "protobuf",
+          "generated",
+          "// Generated using",
+          "Assets.xcassets",
+          "imageset"
+        ],
+        "intentPatterns": [
+          "(run|execute).*?(make generate|swiftgen|sourcery)",
+          "(create|add|enable).*?(feature flag|flag)",
+          "(generate|regenerate).*?(code|assets|localization|protobuf)",
+          "(update|modify).*?(feature flag|generated)",
+          "(how to|best practice).*?(generate|feature flag|codegen)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/FeatureDescription+Flags.swift",
+          "**/Assets.xcassets/**",
+          "**/.xcassets/**",
+          "**/swiftgen.yml",
+          "**/sourcery.yml",
+          "**/anytypeGen.yml",
+          "**/Generated/**"
+        ],
+        "contentPatterns": [
+          "// Generated using Sourcery",
+          "// Generated using SwiftGen",
+          "FeatureFlags\\.",
+          "FeatureDescription\\(",
+          "static let.*=.*FeatureDescription"
+        ]
+      }
+    },
+    "design-system-developer": {
+      "type": "domain",
+      "priority": "medium",
+      "description": "Smart router to design system (→ DESIGN_SYSTEM_MAPPING.md, TYPOGRAPHY_MAPPING.md). Icons (x18-x40), typography mapping, spacing formula",
+      "relatedSkills": ["ios-dev-guidelines", "localization-developer"],
+      "promptTriggers": {
+        "keywords": [
+          "icon",
+          "image asset",
+          "x18",
+          "x24",
+          "x32",
+          "x40",
+          "typography",
+          "font",
+          "text style",
+          "design system",
+          "color",
+          "UI component",
+          "figma",
+          "design token",
+          "AnytypeText",
+          "DESIGN_SYSTEM_MAPPING",
+          "TYPOGRAPHY_MAPPING"
+        ],
+        "intentPatterns": [
+          "(add|create|use).*?(icon|image|asset)",
+          "(update|change).*?(typography|font|text style)",
+          "(how to|where).*?(icon|image|asset|typography|font)",
+          "(design system|ui component).*?(pattern|usage|guide)",
+          "(export|add).*?(figma|svg)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/Assets.xcassets/**/*.imageset/**",
+          "**/DesignSystem/**",
+          "**/PresentationLayer/Common/**",
+          "**/DESIGN_SYSTEM_MAPPING.md",
+          "**/TYPOGRAPHY_MAPPING.md"
+        ],
+        "contentPatterns": [
+          "Image\\(asset:",
+          "\\.X18\\.",
+          "\\.X24\\.",
+          "\\.X32\\.",
+          "\\.X40\\.",
+          "AnytypeText\\(",
+          "style:.*\\.ux"
+        ]
+      }
+    },
+    "skills-manager": {
+      "type": "meta",
+      "priority": "medium",
+      "description": "Smart router to skills/hooks management (→ SKILLS_MANAGEMENT_GUIDE.md). Troubleshoot activation, add keywords, fine-tune system",
+      "promptTriggers": {
+        "keywords": [
+          "activation log",
+          "add keyword",
+          "check logs",
+          "claude.md",
+          "create skill",
+          "develop skill",
+          "false negative",
+          "false positive",
+          "fine-tune",
+          "hook",
+          "hooks system",
+          "instances",
+          "knowledge",
+          "new skill",
+          "proactive",
+          "skill activation",
+          "skill developer",
+          "skill didn't activate",
+          "skill not working",
+          "skill-rules.json",
+          "skills system",
+          "solidify",
+          "suggested",
+          "troubleshoot skill",
+          "why didn't"
+        ],
+        "intentPatterns": [
+          "(check|view|show).*?(activation|log|skill)",
+          "(add|remove).*?keyword",
+          "(troubleshoot|debug|fix).*?(skill|hook|activation)",
+          "why (didn't|did).*?(activate|trigger)",
+          "(how to|how do I).*?(add|modify|change).*?(skill|hook|keyword)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/.claude/hooks/**",
+          "**/.claude/skills/**",
+          "**/skill-rules.json",
+          "**/SKILLS_MANAGEMENT_GUIDE.md"
+        ],
+        "contentPatterns": [
+          "skill-rules.json",
+          "promptTriggers",
+          "fileTriggers"
+        ]
+      }
+    },
+    "code-review-developer": {
+      "type": "domain",
+      "priority": "high",
+      "description": "Smart router to code review guidelines (→ code-review-guidelines.md). Review standards, common mistakes, actionable feedback only",
+      "promptTriggers": {
+        "keywords": [
+          "code review",
+          "review code",
+          "PR review",
+          "pull request review",
+          "review PR",
+          "approve",
+          "review changes",
+          "review diff",
+          "feedback",
+          "code feedback",
+          "review guidelines",
+          "review standards"
+        ],
+        "intentPatterns": [
+          "(review|check|analyze).*?(code|pr|pull request|changes|diff)",
+          "(approve|reject).*?(pr|pull request)",
+          "(provide|give).*?(review|feedback)",
+          "(how to|best practice).*?review"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/.github/workflows/code-review-guidelines.md",
+          "**/.github/workflows/claude-code-review-prompt.md"
+        ],
+        "contentPatterns": [
+          "Review using CLAUDE.md",
+          "Review Sections",
+          "gh pr comment"
+        ]
+      }
+    },
+    "feature-toggle-developer": {
+      "type": "domain",
+      "priority": "high",
+      "description": "Smart router to feature toggle removal (→ feature-toggle-developer.md). Systematic toggle removal, automated cleanup detection, unused code identification",
+      "promptTriggers": {
+        "keywords": [
+          "remove toggle",
+          "delete toggle",
+          "enable toggle",
+          "feature flag",
+          "feature toggle",
+          "remove feature flag",
+          "delete feature flag",
+          "enable feature flag",
+          "cleanup after toggle",
+          "unused code",
+          "orphaned code",
+          "defaultValue: true",
+          "defaultValue: false",
+          "FeatureFlags.",
+          "toggle removal"
+        ],
+        "intentPatterns": [
+          "(remove|delete|eliminate).*?(toggle|feature flag|feature toggle)",
+          "(enable|activate|turn on).*?(toggle|feature flag|permanently)",
+          "(cleanup|clean up|remove unused).*?(code|component|class|file)",
+          "(find|identify|check for).*?(unused|orphaned|dead).*?(code|component)",
+          "(after|completed).*?(toggle|feature flag).*?(removal|cleanup)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/FeatureDescription+Flags.swift",
+          "**/FeatureFlags+Flags.swift",
+          "**/.claude/skills/feature-toggle-developer.md"
+        ],
+        "contentPatterns": [
+          "FeatureFlags\\.",
+          "static let.*=.*FeatureDescription",
+          "defaultValue: true",
+          "defaultValue: false",
+          "if FeatureFlags\\.",
+          "guard.*FeatureFlags\\.",
+          "@State.*FeatureFlags"
+        ]
+      }
+    },
+    "analytics-developer": {
+      "type": "domain",
+      "priority": "high",
+      "description": "Smart router to analytics system (→ ANALYTICS_PATTERNS.md). Event logging, route tracking, AnalyticsConstants enums",
+      "promptTriggers": {
+        "keywords": [
+          "analytics",
+          "route tracking",
+          "logEvent",
+          "AnytypeAnalytics",
+          "AnalyticsConstants",
+          "analytics event",
+          "track route",
+          "event properties",
+          "AnalyticsEventsPropertiesKey",
+          "route enum",
+          "HomeWidgetRoute",
+          "analytics pattern",
+          "log screen",
+          "log click",
+          "logScreen",
+          "logClick",
+          "amplitude",
+          "analytics tracking",
+          "user analytics"
+        ],
+        "intentPatterns": [
+          "(add|create|implement).*?(analytics|event|route tracking)",
+          "(track|log).*?(route|screen|click|user|event|action)",
+          "(update|modify).*?(analytics|event|route)",
+          "(how to|where).*?(analytics|track|log|event)",
+          "(define|add).*?(route enum|analytics enum)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/AnalyticsConstants.swift",
+          "**/AnytypeAnalytics+Events.swift",
+          "**/Analytics/**/*.swift",
+          "**/ANALYTICS_PATTERNS.md"
+        ],
+        "contentPatterns": [
+          "AnytypeAnalytics\\.instance\\(\\)",
+          "logEvent\\(",
+          "AnalyticsEventsPropertiesKey\\.",
+          "enum.*Route.*String",
+          "\\.analyticsValue",
+          "\\.analyticsType",
+          "\\.analyticsId",
+          "logScreen",
+          "logClick"
+        ]
+      }
+    },
+    "liquid-glass-developer": {
+      "type": "domain",
+      "priority": "high",
+      "description": "Smart router to iOS 26 Liquid Glass patterns (→ liquid-glass-developer/SKILL.md). GlassEffectContainer, morphing, interactive effects",
+      "promptTriggers": {
+        "keywords": [
+          "glass",
+          "liquid glass",
+          "glassEffect",
+          "GlassEffectContainer",
+          "iOS 26",
+          "iOS26",
+          "glass effect",
+          "morphing",
+          "interactive glass",
+          "glassEffectID",
+          "navigation panel",
+          "floating button",
+          "translucent",
+          "blur effect",
+          "glass button",
+          "View+iOS26",
+          "buttonStyleGlass",
+          "glassEffectInteractive"
+        ],
+        "intentPatterns": [
+          "(add|create|implement|use).*?(glass|glass effect|liquid glass)",
+          "(morph|transition).*?(button|element|view)",
+          "(iOS 26|iOS26).*?(effect|style|design)",
+          "(floating|navigation).*?(button|panel|control)",
+          "(how to|best practice).*?(glass|liquid glass|morphing)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/View+iOS26.swift",
+          "**/HomeBottomNavigationPanelView.swift",
+          "**/ChatInput.swift",
+          "**/ChatActionPanel.swift"
+        ],
+        "contentPatterns": [
+          "GlassEffectContainerIOS26",
+          "glassEffectInteractiveIOS26",
+          "glassEffectIDIOS26",
+          "glassEffectIOS26",
+          "buttonStyleGlassIOS26",
+          "\\.glassEffect\\(",
+          "GlassEffectContainer"
+        ]
+      }
+    },
+    "tests-developer": {
+      "type": "domain",
+      "priority": "high",
+      "description": "Smart router to testing patterns and practices. Writing unit tests, creating mocks, test organization",
+      "promptTriggers": {
+        "keywords": [
+          "test",
+          "tests",
+          "testing",
+          "unit test",
+          "unit tests",
+          "write test",
+          "write tests",
+          "test coverage",
+          "test cases",
+          "test file",
+          "test class",
+          "mock",
+          "mocking",
+          "mock helper",
+          "mock service",
+          "@Test",
+          "@Suite",
+          "Swift Testing",
+          "XCTest",
+          "XCTestCase",
+          "XCTAssert",
+          "#expect",
+          "edge case",
+          "edge cases",
+          "boundary condition",
+          "TDD",
+          "test-driven",
+          "assertion",
+          "test refactor",
+          "update tests",
+          "fix tests"
+        ],
+        "intentPatterns": [
+          "(write|create|add).*?(test|tests|unit test|mock)",
+          "(update|modify|fix).*?(test|tests|mock)",
+          "(how to|best practice).*?(test|testing|mock)",
+          "(test|testing).*?(edge case|boundary|nil|empty)",
+          "(refactor|update).*?(test|mock)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/AnyTypeTests/**/*.swift",
+          "**/Tests/**/*.swift",
+          "**/*Tests.swift",
+          "**/Mocks/**/*.swift",
+          "**/*Mock.swift"
+        ],
+        "contentPatterns": [
+          "import Testing",
+          "@Test func",
+          "@Suite",
+          "import XCTest",
+          "XCTestCase",
+          "XCTAssert",
+          "#expect\\(",
+          "\\.mock\\(",
+          "static func mock"
+        ]
+      }
+    },
+    "swift-concurrency-developer": {
+      "type": "domain",
+      "priority": "high",
+      "description": "Smart router to Swift concurrency patterns. Actors, isolation, Sendable, TaskGroup, async/await mental models",
+      "promptTriggers": {
+        "keywords": [
+          "actor",
+          "isolation",
+          "isolation domain",
+          "Sendable",
+          "@unchecked",
+          "nonisolated",
+          "Task",
+          "TaskGroup",
+          "async let",
+          "structured concurrency",
+          "data race",
+          "cooperative pool",
+          "Swift 6",
+          "Swift 6.2",
+          "approachable concurrency",
+          "@concurrent",
+          "Task.detached",
+          "MainActor.run",
+          "withThrowingTaskGroup",
+          "concurrency warning",
+          "sendable warning"
+        ],
+        "intentPatterns": [
+          "(fix|resolve|suppress).*?(sendable|isolation|race|concurrency)",
+          "(understand|explain).*?(actor|isolation|sendable|task)",
+          "(migrate|update).*?(swift 6|concurrency)",
+          "(how to|when to).*?(actor|sendable|task|concurrent)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.swift"
+        ],
+        "contentPatterns": [
+          "actor\\s+\\w+",
+          "nonisolated\\s+(func|var|let)",
+          "Task\\s*\\{",
+          "TaskGroup",
+          "@unchecked Sendable",
+          "withThrowingTaskGroup",
+          ": Sendable",
+          "@concurrent"
+        ]
+      }
+    },
+    "claudemd-maintainer": {
+      "type": "meta",
+      "priority": "medium",
+      "description": "Smart router to CLAUDE.md maintenance best practices. Line limits, progressive disclosure, code snippet management",
+      "promptTriggers": {
+        "keywords": [
+          "CLAUDE.md",
+          "claude.md structure",
+          "improve claude.md",
+          "update claude.md",
+          "project instructions",
+          "onboarding claude",
+          "context file",
+          "reduce claude.md",
+          "streamline claude.md",
+          "claude.md best practice",
+          "claude.md line count",
+          "progressive disclosure",
+          "llm instructions"
+        ],
+        "intentPatterns": [
+          "(improve|update|optimize|streamline).*?(CLAUDE.md|claude.md|project instructions)",
+          "(reduce|shorten|trim).*?(CLAUDE.md|instructions|context)",
+          "(best practice|guideline).*?(CLAUDE.md|llm instruction|ai instruction)",
+          "(how to|structure).*?(CLAUDE.md|project documentation)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/CLAUDE.md"
+        ],
+        "contentPatterns": [
+          "Progressive Disclosure",
+          "Critical Rules",
+          "Quick Start"
+        ]
+      }
+    },
+    "swiftui-performance-developer": {
+      "type": "domain",
+      "priority": "high",
+      "description": "Smart router to SwiftUI performance audit patterns. Diagnose slow rendering, view invalidation, layout thrash",
+      "promptTriggers": {
+        "keywords": [
+          "performance",
+          "slow",
+          "jank",
+          "hitch",
+          "laggy",
+          "stuttering",
+          "CPU",
+          "memory",
+          "view update",
+          "body update",
+          "invalidation",
+          "re-render",
+          "ForEach performance",
+          "list performance",
+          "scroll performance",
+          "instruments",
+          "profile",
+          "frame drop",
+          "layout thrash",
+          "_printChanges"
+        ],
+        "intentPatterns": [
+          "(diagnose|fix|optimize).*?(performance|slow|lag|jank|hitch)",
+          "(why is|debug).*?(slow|laggy|stuttering)",
+          "(profile|instrument).*?(swiftui|view|app)",
+          "(reduce|minimize).*?(update|render|body)",
+          "(improve|optimize).*?(list|scroll|animation)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.swift"
+        ],
+        "contentPatterns": [
+          "ForEach\\(",
+          "List\\s*\\{",
+          "@Observable",
+          "@State",
+          "\\.task\\(",
+          "body.*some View"
+        ]
+      }
+    },
+    "swiftui-patterns-developer": {
+      "type": "domain",
+      "priority": "medium",
+      "description": "Smart router to SwiftUI view structure and composition. View ordering, subview extraction, @ViewBuilder patterns",
+      "promptTriggers": {
+        "keywords": [
+          "view structure",
+          "view ordering",
+          "split view",
+          "extract subview",
+          "view organization",
+          "view file",
+          "body too long",
+          "large view",
+          "refactor view",
+          "ViewState",
+          "view composition",
+          "@ViewBuilder",
+          "subview extraction"
+        ],
+        "intentPatterns": [
+          "(organize|structure|order).*?(view|swiftui)",
+          "(split|extract|break).*?(view|body|subview)",
+          "(refactor|clean up).*?(view|swiftui)",
+          "(large|long|big).*?(view|body|file)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/PresentationLayer/**/*.swift"
+        ],
+        "contentPatterns": [
+          "struct.*View",
+          "var body.*some View",
+          "@Environment\\(",
+          "@State private var",
+          "enum ViewState"
+        ]
+      }
+    },
+    "confidence-check": {
+      "type": "workflow",
+      "priority": "high",
+      "description": "Pre-implementation confidence assessment to prevent wrong-direction work. Evaluates readiness across 5 weighted criteria before proceeding with implementation.",
+      "promptTriggers": {
+        "keywords": [
+          "implement",
+          "build feature",
+          "create feature",
+          "add feature",
+          "new feature",
+          "confidence check",
+          "before implementing",
+          "should I proceed",
+          "ready to implement",
+          "implementation plan",
+          "start implementing",
+          "begin implementation",
+          "complex task",
+          "big change",
+          "major refactor",
+          "significant change"
+        ],
+        "intentPatterns": [
+          "(implement|build|create|add).*?(feature|functionality|component|screen|view)",
+          "(before|ready to|should I).*?(implement|start|begin|proceed)",
+          "(complex|big|major|significant).*?(task|change|refactor|implementation)",
+          "(plan|planning).*?(implement|build|create)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [],
+        "contentPatterns": []
+      }
+    },
+    "linear-developer": {
+      "type": "domain",
+      "priority": "high",
+      "description": "Smart router to Linear issue tracking using linctl CLI. Issues, projects, releases, sprints",
+      "promptTriggers": {
+        "keywords": [
+          "linear",
+          "linctl",
+          "issue",
+          "IOS-",
+          "release task",
+          "sprint",
+          "cycle",
+          "linear issue",
+          "linear task",
+          "linear project",
+          "fetch issue",
+          "get issue",
+          "list issues",
+          "branch name",
+          "gitBranchName",
+          "release context",
+          "impact linear",
+          "linear api"
+        ],
+        "intentPatterns": [
+          "(get|fetch|find).*?(issue|task|ticket|linear)",
+          "(list|search).*?(issue|task|sprint|cycle)",
+          "(create|update|assign).*?(issue|task|ticket)",
+          "(release|sprint|cycle).*?(context|task|planning)",
+          "(branch name|git branch).*?(linear|issue)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/.claude/commands/impact_linear.md",
+          "**/.claude/commands/cpp.md"
+        ],
+        "contentPatterns": [
+          "mcp__linear-server",
+          "linctl",
+          "Linear MCP",
+          "IOS-\\d+"
+        ]
+      }
+    },
+    "swiftui-expert-skill": {
+      "type": "domain",
+      "priority": "medium",
+      "description": "Comprehensive SwiftUI expert reference (AvdLee). State management, animations, charts, accessibility, scroll patterns, latest APIs",
+      "promptTriggers": {
+        "keywords": [
+          "swiftui expert",
+          "animation",
+          "transition",
+          "chart",
+          "Swift Charts",
+          "accessibility",
+          "VoiceOver",
+          "ScaledMetric",
+          "scroll",
+          "ScrollViewReader",
+          "sheet pattern",
+          "navigation pattern",
+          "image optimization",
+          "AsyncImage",
+          "latest api",
+          "deprecated api",
+          "api migration"
+        ],
+        "intentPatterns": [
+          "(animate|transition).*?(view|element|state)",
+          "(create|build|add).*?(chart|graph)",
+          "(accessibility|a11y).*?(swiftui|view|pattern)",
+          "(scroll|paging).*?(behavior|pattern|position)",
+          "(deprecated|migrate|replace).*?(api|modifier|view)",
+          "(optimize|cache|downsample).*?(image)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": ["**/*.swift"],
+        "contentPatterns": [
+          "withAnimation",
+          "\\.transition\\(",
+          "Chart\\s*\\{",
+          "ScrollViewReader",
+          "\\.scrollPosition",
+          "AsyncImage",
+          "\\.accessibilityLabel"
+        ]
+      }
+    },
+    "ios-simulator-skill": {
+      "type": "workflow",
+      "priority": "medium",
+      "description": "21 production-ready scripts for iOS app testing, building, and automation. Semantic UI navigation, accessibility testing, simulator lifecycle management.",
+      "promptTriggers": {
+        "keywords": [
+          "verify",
+          "screenshot",
+          "simulator",
+          "test build",
+          "visual check",
+          "check ui",
+          "run app",
+          "boot simulator",
+          "idb",
+          "tap",
+          "deep link",
+          "simctl",
+          "check screen",
+          "accessibility audit",
+          "visual diff",
+          "screen mapper",
+          "push notification",
+          "privacy manager"
+        ],
+        "intentPatterns": [
+          "(verify|check|test).*?(build|ui|screen|implementation)",
+          "(take|capture).*?(screenshot)",
+          "(run|launch|boot).*?(simulator|app)",
+          "(navigate|open|go to).*?(screen|view|page)",
+          "(audit|check).*?(accessibility|a11y)",
+          "(compare|diff).*?(screenshot|visual|screen)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [],
+        "contentPatterns": []
+      }
+    }
+  },
+  "config": {
+    "maxSkillsPerPrompt": 2,
+    "logActivations": true,
+    "logPath": ".claude/logs/skill-activations.log",
+    "scoring": {
+      "keywordWeight": 2,
+      "intentWeight": 3,
+      "confidenceThreshold": 3,
+      "highConfidenceScore": 6,
+      "mediumConfidenceScore": 4
+    }
+  }
+}

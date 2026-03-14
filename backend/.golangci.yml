@@ -1,0 +1,65 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: all
+  disable:
+    - depguard
+    - exhaustruct
+    - ireturn
+    - wrapcheck
+    - varnamelen
+    - tagliatelle
+    - testpackage
+    - paralleltest
+    - nonamedreturns
+    - nlreturn
+    - wsl
+    - wsl_v5
+    - godox
+    - funlen
+    - gochecknoglobals
+    - lll
+    - mnd
+    - noinlineerr
+    - funcorder
+
+  settings:
+    cyclop:
+      max-complexity: 15
+    gocognit:
+      min-complexity: 20
+    gocritic:
+      disabled-checks:
+        - ifElseChain
+    errcheck:
+      check-type-assertions: true
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment
+    revive:
+      rules:
+        - name: unexported-return
+          disabled: true
+
+issues:
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - errcheck
+        - goerr113
+        - dupl
+        - bodyclose
+        - err113
+    - path: cmd/
+      linters:
+        - goerr113
+        - err113
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
